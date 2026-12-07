@@ -1,0 +1,127 @@
+{
+  "name": "@cubis/cambill",
+  "version": "0.8.0",
+  "description": "CamBill SDK for JavaScript and TypeScript: payments, customers, products, invoices and subscriptions, with retries, idempotency and webhook verification.",
+  "license": "MIT",
+  "author": "Sambo Chea <sombochea@cubis.tech>",
+  "homepage": "https://docs.cambill.cubis.tech/docs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cubetiqlabs/cambill.git",
+    "directory": "packages/cambill-sdk-node"
+  },
+  "bugs": {
+    "url": "https://github.com/cubetiqlabs/cambill/issues"
+  },
+  "keywords": [
+    "cambill",
+    "payments",
+    "khqr",
+    "bakong",
+    "cambodia",
+    "invoicing",
+    "subscriptions",
+    "webhooks",
+    "nextjs",
+    "remix",
+    "tanstack-start"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/cjs/index.js"
+    },
+    "./server": {
+      "types": "./dist/server.d.ts",
+      "import": "./dist/server.js",
+      "require": "./dist/cjs/server.js"
+    },
+    "./next": {
+      "types": "./dist/next.d.ts",
+      "import": "./dist/next.js",
+      "require": "./dist/cjs/next.js"
+    },
+    "./remix": {
+      "types": "./dist/remix.d.ts",
+      "import": "./dist/remix.js",
+      "require": "./dist/cjs/remix.js"
+    },
+    "./tanstack-start": {
+      "types": "./dist/tanstack-start.d.ts",
+      "import": "./dist/tanstack-start.js",
+      "require": "./dist/cjs/tanstack-start.js"
+    },
+    "./widget": {
+      "types": "./dist/widget/index.d.ts",
+      "import": "./dist/widget/index.js",
+      "require": "./dist/cjs/widget/index.js"
+    },
+    "./react": {
+      "types": "./dist/widget/react.d.ts",
+      "import": "./dist/widget/react.js",
+      "require": "./dist/cjs/widget/react.js"
+    },
+    "./vue": {
+      "types": "./dist/widget/vue.d.ts",
+      "import": "./dist/widget/vue.js",
+      "require": "./dist/cjs/widget/vue.js"
+    },
+    "./svelte": {
+      "types": "./dist/widget/svelte.d.ts",
+      "import": "./dist/widget/svelte.js",
+      "require": "./dist/cjs/widget/svelte.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "config": {
+    "tagPrefix": "cambill-sdk-node-v"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && tsc -p tsconfig.cjs.json && echo '{\"type\":\"commonjs\"}' > dist/cjs/package.json",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "release": "bun run ../release.ts",
+    "prepublishOnly": "bun run build"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "@types/react": "^19.3.3",
+    "react": "^19.3.1",
+    "svelte": "^5.60.2",
+    "typescript": "^7.0.2",
+    "vue": "^3.5.47"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "vue": ">=3.3",
+    "svelte": ">=4"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    },
+    "svelte": {
+      "optional": true
+    }
+  }
+}
