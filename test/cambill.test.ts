@@ -182,3 +182,15 @@ test("subscriptions can be pulled by your own ids", async () => {
   expect(q.get("expand")).toBe("customer,items")
   expect(new URL(calls[1]!.url).searchParams.get("expand")).toBe("items")
 })
+
+test("portal links are created and revoked per customer", async () => {
+  const { calls, fetch } = script(json({ object: "portal_token", link: "https://x/portal/t" }), new Response(null, { status: 204 }))
+  const c = client(fetch)
+  const made = await c.customers.createPortalToken("cus_1")
+  await c.customers.revokePortalToken("cus_1")
+  expect(made.link).toBe("https://x/portal/t")
+  expect(calls.map((x) => `${x.init.method} ${x.url}`)).toEqual([
+    "POST https://api.test/v1/customers/cus_1/portal-token",
+    "DELETE https://api.test/v1/customers/cus_1/portal-token",
+  ])
+})

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0
+
+- **Customer portal (experimental).** `customers.createPortalToken(id)` returns the customer's permanent portal link once (a new one replaces the old); `customers.revokePortalToken(id)` ends access. Type: `PortalToken`.
+
 ## 0.8.0
 
 - **Campaigns (experimental).** A payment made through a campaign page has `PaymentIntent.campaign_id`, in the API and in `payment_intent.succeeded`.

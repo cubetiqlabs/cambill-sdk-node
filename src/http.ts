@@ -1,7 +1,7 @@
 /** The transport: one fetch call with retries, one error type. Nothing
  *  platform-specific, so the same code runs on Node, Bun, Deno and Workers. */
 
-export const VERSION = "0.8.0";
+export const VERSION = "0.9.0";
 
 export type FetchLike = typeof globalThis.fetch;
 

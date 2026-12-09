@@ -98,6 +98,19 @@ export interface Customer {
   created_at: string;
   updated_at: string;
 }
+export interface PortalToken {
+  object: "portal_token";
+  customer: string;
+  active: boolean;
+  prefix: string;
+  /** Shown once, on creation. */
+  token?: string;
+  /** The customer's permanent portal link, shown once. */
+  link?: string;
+  created_at: string | null;
+  last_used_at: string | null;
+  revoked_at: string | null;
+}
 export interface CustomerListParams extends ListParams {
   external_id?: string;
   email?: string;
@@ -340,6 +353,8 @@ export interface SubscriptionInput {
   days_until_due?: number;
   auto_issue?: boolean;
   cancel_at_period_end?: boolean;
+  /** On create: when it starts (default now). Future (up to a year) bills nothing until then; past backdates the first period, which must still be running. */
+  start_date?: string;
   /** A coupon id or code: discounts the periods its duration covers; used up once, by the first invoice. */
   coupon?: string;
   metadata?: Metadata;

@@ -20,6 +20,7 @@ import type {
   ListParams,
   Page,
   PaymentIntent,
+  PortalToken,
   PaymentIntentInput,
   PaymentIntentStatus,
   Price,
@@ -153,6 +154,18 @@ class Customers extends Resource {
   }
   update(customerId: string, input: CustomerInput, o?: Opts) {
     return this.put<Customer>(`/v1/customers/${id(customerId)}`, input, o);
+  }
+  /** Creates or replaces the customer's portal link (needs the `portal` feature). The link is returned once. */
+  createPortalToken(customerId: string, o?: Opts) {
+    return this.post<PortalToken>(
+      `/v1/customers/${id(customerId)}/portal-token`,
+      undefined,
+      o,
+    );
+  }
+  /** Ends the customer's portal access and signs them out. */
+  revokePortalToken(customerId: string, o?: Opts) {
+    return this.del(`/v1/customers/${id(customerId)}/portal-token`, o);
   }
   /** Erases their personal data; the id stays so invoices still read. */
   delete(customerId: string, o?: Opts) {
