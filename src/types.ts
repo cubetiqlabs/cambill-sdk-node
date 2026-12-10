@@ -28,6 +28,8 @@ export interface PaymentIntentInput {
   metadata?: string;
   /** Minutes, 5 to 43200. */
   expires_in?: number;
+  /** Return this method's QR with the payment (fetched from the bank first). Omitted: Bakong. */
+  qr_method?: "bakong_khqr" | "abapay_khqr" | "aba_link";
   /** Where the payer returns after paying (hosted checkout and widget). Its
    *  origin must be listed in Checkout settings → Return origins. The payer
    *  arrives with only `?payment_intent=…`: check the status before fulfilling. */
@@ -66,10 +68,12 @@ export interface PaymentIntent {
   cancel_url?: string;
   client_secret?: string;
   payment_link?: string;
-  /** A validated Bakong KHQR, present on create when available. */
+  /** A validated KHQR (Bakong, ABA QR or ABA payment link), present on create when available. */
   qr_string?: string;
   qr_method?: string;
   qr_expires_at?: string;
+  /** On create, when `qr_method` was asked for but no QR could be had. */
+  qr_error?: string;
   created_at: string;
   expires_at: string;
   settled_at: string | null;

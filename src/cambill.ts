@@ -121,7 +121,7 @@ const id = (v: string): string => {
 };
 
 class PaymentIntents extends Resource {
-  /** Create a payment. The response has a `qr_string` when the Bakong connector is on. */
+  /** Create a payment. The response has a `qr_string` for Bakong, or for `qr_method` (ABA QR and link are fetched from the bank first). */
   create(input: PaymentIntentInput, o?: Opts) {
     return this.post<PaymentIntent>("/v1/payment-intents", input, o);
   }

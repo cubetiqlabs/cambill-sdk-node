@@ -194,3 +194,10 @@ test("portal links are created and revoked per customer", async () => {
     "DELETE https://api.test/v1/customers/cus_1/portal-token",
   ])
 })
+
+test("create sends qr_method and reads qr_error", async () => {
+  const { calls, fetch } = script(json({ id: "pi_1", qr_error: "not enabled" }))
+  const pi = await client(fetch).paymentIntents.create({ amount: 100, currency: "USD", qr_method: "aba_link" })
+  expect(JSON.parse(String(calls[0].init.body)).qr_method).toBe("aba_link")
+  expect(pi.qr_error).toBe("not enabled")
+})

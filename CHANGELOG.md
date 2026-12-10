@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.0
+
+- **QR on create.** `paymentIntents.create({ qr_method })` returns that method's QR (`bakong_khqr`, `abapay_khqr`, `aba_link`); `qr_error` says why when none could be had.
+
 ## 0.9.0
 
 - **Customer portal (experimental).** `customers.createPortalToken(id)` returns the customer's permanent portal link once (a new one replaces the old); `customers.revokePortalToken(id)` ends access. Type: `PortalToken`.
