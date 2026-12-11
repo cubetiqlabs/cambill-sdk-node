@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.0
+
+- **Open data in test mode.** `getOpenData({ mode: "test" })` and `listOpenDataDays({ mode: "test" })` read the sandbox's statistics. `OpenData.mode` says which.
+
+## 0.11.0
+
+- **Open data.** `getOpenData({ day? })` reads CamBill's public platform statistics (a daily snapshot, no API key); `listOpenDataDays()` lists the snapshots. Types: `OpenData`, `OpenDataOptions`.
+
 ## 0.10.0
 
 - **QR on create.** `paymentIntents.create({ qr_method })` returns that method's QR (`bakong_khqr`, `abapay_khqr`, `aba_link`); `qr_error` says why when none could be had.

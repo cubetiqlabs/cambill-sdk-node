@@ -266,7 +266,25 @@ export interface InvoiceInput {
   coupon?: string;
   memo?: string;
   due_in_days?: number;
+  /** A built-in schedule. Send this or `terms`, not both. Omit for one payment in full. */
+  payment_terms?:
+    | "due_on_receipt"
+    | "net_15"
+    | "net_30"
+    | "net_60"
+    | "deposit_50"
+    | "split_25_25_50"
+    | (string & {}); // or a saved template id (ptt_...)
+  /** Installments: `bps` must add up to exactly 10000, the last takes any rounding remainder. Not for subscription or upgrade invoices. */
+  terms?: InvoiceTerm[];
   metadata?: Metadata;
+}
+export interface InvoiceTerm {
+  label: string;
+  /** Share of the total in hundredths of a percent (2500 = 25%). */
+  bps: number;
+  /** Days after issue; never earlier than the installment before. */
+  due_in_days?: number;
 }
 export interface InvoiceLine {
   description: string;
@@ -306,6 +324,15 @@ export interface Invoice {
   number: string;
   status: "draft" | "open" | "paid" | "void";
   currency: Currency;
+  /** Paid so far, in minor units. Below `total` while installments remain. */
+  amount_paid: number;
+  amount_due: number;
+  /** The payment schedule; empty when the invoice is paid in one payment. */
+  terms: (Required<InvoiceTerm> & {
+    amount: number;
+    due_at: string | null;
+    paid: boolean;
+  })[];
   subtotal: number;
   discount_total: number;
   tax_total: number;
@@ -333,6 +360,8 @@ export interface Invoice {
   external_id: string;
   /** The payer's page: send this to your customer. Present once issued. */
   hosted_invoice_url?: string;
+  /** A draft's read-only preview page (24 hours; gone once issued). */
+  preview_url?: string;
   payment_intent_id: string;
   suspended: boolean;
   reports: number;
@@ -550,7 +579,23 @@ export type CamBillEvent =
     >
   | WebhookEvent<
       Invoice & {
-        overpayment: { payment_intent_id: string; amount: number; currency: string }
+        installment: {
+          payment_intent_id: string;
+          installment: number;
+          of: number;
+          amount: number;
+          amount_paid: number;
+        };
+      },
+      "invoice.installment_paid"
+    >
+  | WebhookEvent<
+      Invoice & {
+        overpayment: {
+          payment_intent_id: string;
+          amount: number;
+          currency: string;
+        };
       },
       "invoice.overpaid"
     >
