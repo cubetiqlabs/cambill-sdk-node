@@ -270,6 +270,14 @@ class Invoices extends Resource {
       o,
     );
   }
+  /** Put a coupon on an issued invoice that has no payment or discount yet. */
+  applyCoupon(invoiceId: string, coupon: string, o?: Opts) {
+    return this.post<Invoice>(
+      `/v1/invoices/${id(invoiceId)}/apply-coupon`,
+      { coupon },
+      o,
+    );
+  }
   void(invoiceId: string, o?: Opts) {
     return this.post<Invoice>(
       `/v1/invoices/${id(invoiceId)}/void`,

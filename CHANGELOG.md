@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.0
+
+- **Apply a coupon.** `invoices.applyCoupon(id, code)` puts a coupon on an issued invoice that has no payment yet. New webhook `invoice.updated`.
+- **Invoice discount.** `invoices.create` and `invoices.update` take `discount` (`percent_bps` or `amount_off`, plus `name`) for a one-off discount without a coupon. Invoices return `discount`.
+
 ## 0.12.0
 
 - **Open data in test mode.** `getOpenData({ mode: "test" })` and `listOpenDataDays({ mode: "test" })` read the sandbox's statistics. `OpenData.mode` says which.

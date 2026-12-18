@@ -104,6 +104,7 @@ test("the resources reach their endpoints", async () => {
   await c.paymentIntents.status("pi_1")
   await c.invoices.retrieve("inv_1", { expand: "customer" })
   await c.invoices.finalize("inv_1")
+  await c.invoices.applyCoupon("inv_1", "LAUNCH10")
   await c.invoices.void("inv_1")
   await c.invoices.events("inv_1")
   await c.subscriptions.cancel("sub_1", { at_period_end: true })
@@ -116,6 +117,7 @@ test("the resources reach their endpoints", async () => {
     "GET /v1/payment-intents/pi_1/status",
     "GET /v1/invoices/inv_1?expand=customer",
     "POST /v1/invoices/inv_1/finalize",
+    "POST /v1/invoices/inv_1/apply-coupon",
     "POST /v1/invoices/inv_1/void",
     "GET /v1/invoices/inv_1/events",
     "POST /v1/subscriptions/sub_1/cancel",
@@ -198,6 +200,6 @@ test("portal links are created and revoked per customer", async () => {
 test("create sends qr_method and reads qr_error", async () => {
   const { calls, fetch } = script(json({ id: "pi_1", qr_error: "not enabled" }))
   const pi = await client(fetch).paymentIntents.create({ amount: 100, currency: "USD", qr_method: "aba_link" })
-  expect(JSON.parse(String(calls[0].init.body)).qr_method).toBe("aba_link")
+  expect(JSON.parse(String(calls[0]!.init.body)).qr_method).toBe("aba_link")
   expect(pi.qr_error).toBe("not enabled")
 })

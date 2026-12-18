@@ -62,6 +62,8 @@ export interface PaymentIntent {
   receipt_no?: string;
   /** The hosted receipt page, with a PDF download, to send your customer. Set once it succeeded. */
   receipt_url?: string;
+  /** Short address for `receipt_url`, when short links are on. May appear just after the payment settles. */
+  short_receipt_url?: string;
   /** The campaign a supporter paid through (experimental). */
   campaign_id?: string;
   success_url?: string;
@@ -264,6 +266,8 @@ export interface InvoiceInput {
   lines: InvoiceLineInput[];
   /** A coupon id or code. It must qualify now; it is used up when the invoice is issued. */
   coupon?: string;
+  /** A one-off discount before tax: percent_bps or amount_off, not both, not with coupon. Drafts only. */
+  discount?: InvoiceDiscount;
   memo?: string;
   due_in_days?: number;
   /** A built-in schedule. Send this or `terms`, not both. Omit for one payment in full. */
@@ -347,6 +351,7 @@ export interface Invoice {
     amount: number;
   }[];
   coupon: { id: string; name: string; code: string } | null;
+  discount: InvoiceDiscount | null;
   tax_id: string;
   lines: InvoiceLine[];
   memo: string;
@@ -362,6 +367,10 @@ export interface Invoice {
   hosted_invoice_url?: string;
   /** A draft's read-only preview page (24 hours; gone once issued). */
   preview_url?: string;
+  /** Short address for `hosted_invoice_url`, when short links are on. */
+  short_url?: string;
+  /** Short address for `preview_url`; expires with it. */
+  short_preview_url?: string;
   payment_intent_id: string;
   suspended: boolean;
   reports: number;
@@ -575,7 +584,7 @@ export type CamBillEvent =
     >
   | WebhookEvent<
       Invoice,
-      "invoice.finalized" | "invoice.paid" | "invoice.voided"
+      "invoice.finalized" | "invoice.updated" | "invoice.paid" | "invoice.voided"
     >
   | WebhookEvent<
       Invoice & {
@@ -652,4 +661,10 @@ export interface TaxRateUpdate {
   inclusive?: boolean;
   active?: boolean;
   is_default?: boolean;
+}
+
+export interface InvoiceDiscount {
+  name?: string;
+  percent_bps?: number;
+  amount_off?: number;
 }
