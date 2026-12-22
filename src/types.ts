@@ -113,6 +113,8 @@ export interface PortalToken {
   token?: string;
   /** The customer's permanent portal link, shown once. */
   link?: string;
+  /** A short address for `link`, when short links are on; it expires after 7 days. */
+  short_link?: string;
   created_at: string | null;
   last_used_at: string | null;
   revoked_at: string | null;

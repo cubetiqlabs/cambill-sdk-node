@@ -26,6 +26,8 @@ export interface OpenData {
   merchant_growth: { week: string; new: number }[]
   /** True when money is left out because there are too few merchants have settled a payment. */
   volume_withheld?: boolean
+  /** Merchants that have settled a payment in the mode (a count; money is shown from 5). */
+  settling_merchants?: number
   /** AI apps connected through MCP; absent from older snapshots. Counts only. */
   agents?: {
     /** True when fewer than 5 people have connected an app. */
