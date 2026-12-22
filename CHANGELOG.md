@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.0
+
+- **Short links.** `Invoice.short_url` and `short_preview_url`, `PaymentIntent.short_receipt_url` and `PortalToken.short_link` hold short addresses when short links are on for the business.
+- `Subscription` types what `expand` adds: `customer_details`, and each item's price details and `product`.
+- The User-Agent reports the package's version.
+
 ## 0.13.0
 
 - **Apply a coupon.** `invoices.applyCoupon(id, code)` puts a coupon on an issued invoice that has no payment yet. New webhook `invoice.updated`.

@@ -408,6 +408,8 @@ export interface Subscription {
   object: "subscription";
   mode: "test" | "live";
   customer: string;
+  /** With `expand: "customer"`, and in webhooks. */
+  customer_details?: SubscriptionCustomerDetails;
   /** The discount on this subscription, if any. */
   coupon: {
     id: string;
@@ -417,7 +419,8 @@ export interface Subscription {
     duration_months: number;
   } | null;
   status: "active" | "paused" | "canceled";
-  items: { price: string; quantity: number }[];
+  /** With `expand: "items"`, and in webhooks, each item also has its price details and product. */
+  items: ({ price: string; quantity: number } & Partial<SubscriptionItemDetails>)[];
   /** What the current period was billed for. `items` runs ahead of it after an update, so grant access from this. */
   billed_items: { price: string; quantity: number }[];
   /** An upgrade waiting to be paid. */
@@ -446,6 +449,18 @@ export interface Subscription {
   metadata: Metadata;
   created_at: string;
   canceled_at: string | null;
+  /** On a change event: the old value of each field that changed. */
+  previous_attributes?: Record<string, unknown>;
+}
+/** What `expand: "items"` adds to a subscription's item. */
+export interface SubscriptionItemDetails {
+  unit_amount: number;
+  currency: string;
+  interval: string;
+  interval_count: number;
+  nickname: string;
+  /** The product, with the `external_id` you gave it: map it to your own plan. */
+  product: { id: string; external_id: string; name: string };
 }
 export interface SubscriptionUpgradeInput {
   /** The subscription's full new list of items. */
@@ -508,19 +523,7 @@ export interface SubscriptionCustomerDetails {
 /** What a subscription event carries: the subscription, with what you need to act on it. */
 export type SubscriptionEventData = Omit<Subscription, "items"> & {
   customer_details: SubscriptionCustomerDetails;
-  items: {
-    price: string;
-    quantity: number;
-    unit_amount: number;
-    currency: string;
-    interval: string;
-    interval_count: number;
-    nickname: string;
-    /** The product, with the `external_id` you gave it: map it to your own plan. */
-    product: { id: string; external_id: string; name: string };
-  }[];
-  /** On a change: the old value of each field that changed. */
-  previous_attributes?: Record<string, unknown>;
+  items: ({ price: string; quantity: number } & SubscriptionItemDetails)[];
 };
 
 /** An upgrade invoice was paid: applied (`subscription.upgraded`), or too late
