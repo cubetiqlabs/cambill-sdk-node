@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Check, test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20 # the oldest version in package.json's engines
+          package-manager-cache: false
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun run test
+      - run: bun run build
+      - name: Load the build in Node, as ESM and CommonJS
+        run: |
+          node --input-type=module -e 'import { CamBill } from "@cubis/cambill"; new CamBill({ apiKey: "khpay_test_x" })'
+          node --input-type=commonjs -e 'const { CamBill } = require("@cubis/cambill"); new CamBill({ apiKey: "khpay_test_x" })'
