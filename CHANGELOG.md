@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.15.1
+
+- No changes to the SDK's code. This is the first version published automatically from its GitHub repository.
+
 ## 0.15.0
 
 - **Reissue.** `paymentIntents.create({ external_id, reissue: true })` creates a new payment with the `external_id` of an expired one. Without `reissue` the API now answers `409 Payment Expired` instead of returning the expired payment.
