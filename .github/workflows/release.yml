@@ -1,0 +1,57 @@
+# Push a tag such as v1.2.3 to release: publishes to npm, then creates the GitHub release.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    name: Publish and create the release
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # create the GitHub release
+      id-token: write # npm trusted publishing: no token is stored
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24 # its npm supports trusted publishing
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Check the version and take its notes from the changelog
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          actual="$(node -p 'require("./package.json").version')"
+          if [ "$version" != "$actual" ]; then
+            echo "::error::the tag is $GITHUB_REF_NAME but package.json says $actual"; exit 1
+          fi
+          awk -v v="$version" '/^## /{on=($2==v);next} on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error::CHANGELOG.md has no notes under '## $version'"; exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - run: bun install --frozen-lockfile
+      - name: Publish to npm
+        run: |
+          if [ -n "$(npm view "@cubis/cambill@$VERSION" version 2>/dev/null)" ]; then echo "already published"; exit 0; fi
+          case "$VERSION" in *-*) tag=next ;; *) tag=latest ;; esac
+          npm publish --tag "$tag"
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then echo "release exists"; exit 0; fi
+          case "$VERSION" in *-*) pre=--prerelease ;; *) pre= ;; esac
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md" $pre
