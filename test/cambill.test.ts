@@ -197,6 +197,14 @@ test("portal links are created and revoked per customer", async () => {
   ])
 })
 
+test("create sends reissue and reads reused and warning", async () => {
+  const { calls, fetch } = script(json({ id: "pi_1", reused: true, warning: "already used" }))
+  const pi = await client(fetch).paymentIntents.create({ amount: 100, currency: "USD", external_id: "order_1", reissue: true })
+  expect(JSON.parse(String(calls[0]!.init.body)).reissue).toBe(true)
+  expect(pi.reused).toBe(true)
+  expect(pi.warning).toBe("already used")
+})
+
 test("create sends qr_method and reads qr_error", async () => {
   const { calls, fetch } = script(json({ id: "pi_1", qr_error: "not enabled" }))
   const pi = await client(fetch).paymentIntents.create({ amount: 100, currency: "USD", qr_method: "aba_link" })

@@ -20,13 +20,22 @@ export interface ListParams {
 }
 
 export interface PaymentIntentInput {
+  /** Minor units: 1050 is $10.50. */
   amount: number;
   currency: Currency;
+  /** Your own reference, such as an order number. Plain text, up to 30
+   *  characters. Reusing an open or paid payment's returns that payment, with
+   *  `reused` and `warning`; reusing an expired one's is a 409 without `reissue`. */
   external_id?: string;
+  /** When `external_id` belongs to an expired payment, create a new one with it. */
+  reissue?: boolean;
+  /** Your own id for the customer. Up to 255 characters. */
   customer_id?: string;
+  /** Shown to the payer. Up to 120 characters. */
   description?: string;
+  /** Your own notes, never shown to the payer. Up to 500 characters. */
   metadata?: string;
-  /** Minutes, 5 to 43200. */
+  /** Minutes until it expires, 5 to 43200. Default 1440. */
   expires_in?: number;
   /** Return this method's QR with the payment (fetched from the bank first). Omitted: Bakong. */
   qr_method?: "bakong_khqr" | "abapay_khqr" | "aba_link";
@@ -70,6 +79,10 @@ export interface PaymentIntent {
   cancel_url?: string;
   client_secret?: string;
   payment_link?: string;
+  /** On create, true when `external_id` was already used: nothing new was created. */
+  reused?: boolean;
+  /** On create, with `reused`: what happened, for a person to read. */
+  warning?: string;
   /** A validated KHQR (Bakong, ABA QR or ABA payment link), present on create when available. */
   qr_string?: string;
   qr_method?: string;

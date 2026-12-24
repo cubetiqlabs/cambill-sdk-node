@@ -1,6 +1,6 @@
 {
   "name": "@cubis/cambill",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "description": "CamBill SDK for JavaScript and TypeScript: payments, customers, products, invoices and subscriptions, with retries, idempotency and webhook verification.",
   "license": "MIT",
   "author": "Sambo Chea <sombochea@cubis.tech>",

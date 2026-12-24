@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.15.0
+
+- **Reissue.** `paymentIntents.create({ external_id, reissue: true })` creates a new payment with the `external_id` of an expired one. Without `reissue` the API now answers `409 Payment Expired` instead of returning the expired payment.
+- `PaymentIntent.reused` and `warning` say when a create returned a payment that already had the `external_id`.
+
 ## 0.14.0
 
 - **Short links.** `Invoice.short_url` and `short_preview_url`, `PaymentIntent.short_receipt_url` and `PortalToken.short_link` hold short addresses when short links are on for the business.
