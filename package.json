@@ -7,11 +7,10 @@
   "homepage": "https://docs.cambill.cubis.tech/docs",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/cubetiqlabs/cambill.git",
-    "directory": "packages/cambill-sdk-node"
+    "url": "git+https://github.com/cubetiqlabs/cambill-sdk-node.git"
   },
   "bugs": {
-    "url": "https://github.com/cubetiqlabs/cambill/issues"
+    "url": "https://github.com/cubetiqlabs/cambill-sdk-node/issues"
   },
   "keywords": [
     "cambill",
@@ -91,7 +90,7 @@
     "access": "public"
   },
   "config": {
-    "tagPrefix": "cambill-sdk-node-v"
+    "tagPrefix": "v"
   },
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json && tsc -p tsconfig.cjs.json && echo '{\"type\":\"commonjs\"}' > dist/cjs/package.json",
