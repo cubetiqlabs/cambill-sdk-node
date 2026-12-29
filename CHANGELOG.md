@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.16.0
+
+- New webhook `invoice.payment_mismatch`: a payment arrived that the invoice could not take, such as an installment paid twice (refund it); typed in `CamBillEvent`.
+
 ## 0.15.1
 
 - No changes to the SDK's code. This is the first version published automatically from its GitHub repository.

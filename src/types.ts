@@ -626,6 +626,16 @@ export type CamBillEvent =
       },
       "invoice.overpaid"
     >
+  | WebhookEvent<
+      Invoice & {
+        mismatch: {
+          payment_intent_id: string;
+          amount: number;
+          currency: string;
+        };
+      },
+      "invoice.payment_mismatch"
+    >
   | WebhookEvent<Customer, "customer.created" | "customer.updated">
   | WebhookEvent<
       { id: string; object: "customer"; deleted: true },
